@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+
+# Editor and IDE temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+
+# Environment files
+.env
+.env.*
+*.env
+
+# Credentials and secrets
+credentials
+credentials.*
+credentials/
+secrets
+secrets.*
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# SQL files remain tracked
+!*.sql
