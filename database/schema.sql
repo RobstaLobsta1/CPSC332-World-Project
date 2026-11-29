@@ -19,13 +19,13 @@ DROP TABLE IF EXISTS EconomicIndicators;
 -- Table 1: Economic Indicators
 CREATE TABLE EconomicIndicators (
 	IndicatorID INT AUTO_INCREMENT PRIMARY KEY,
-    CityID INT NOT NULL,
+    CountryCode CHAR(3) NOT NULL,
 	Year INT NOT NULL CHECK (Year <= 2026),
     GDP_Per_Capita_USD DECIMAL(10, 2),
     Unemployment_Rate_Pct DECIMAL(4,2),
     Inflation_Rate_Pct DECIMAL(4,2),
-    FOREIGN KEY (CityID) REFERENCES City(ID) ON DELETE CASCADE,
-    UNIQUE(CityID, Year)
+    FOREIGN KEY (CountryCode) REFERENCES Country(Code),
+    UNIQUE(CountryCode, Year)
 );
 
 -- Table 2: Cost of Living
@@ -48,9 +48,9 @@ CREATE TABLE IncomeData (
     Year INT NOT NULL CHECK (Year <= 2026),
     -- Avg_Monthly_Net_Salary_USD: After taxes
     Avg_Monthly_Net_Salary_USD DECIMAL(10,2),
-    Median_Household_Income_USD DECIMAL(10,2),
+    --Median_Household_Income_USD DECIMAL(10,2),
     -- Poverty_Rate_Pct: Percentage of population living below regional/national poverty threshold
-    Poverty_Rate_Pct DECIMAL(4,2),
+    --Poverty_Rate_Pct DECIMAL(4,2),
     FOREIGN KEY (CityID) REFERENCES city(ID) ON DELETE CASCADE,
     UNIQUE(CityID, Year)
 );
