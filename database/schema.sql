@@ -43,14 +43,17 @@ CREATE TABLE CostOfLiving (
 
 -- Table 3: Income Data
 CREATE TABLE IncomeData (
-	IncomeID INT AUTO_INCREMENT PRIMARY KEY,
+    IncomeID INT AUTO_INCREMENT PRIMARY KEY,
     CityID INT NOT NULL,
     Year INT NOT NULL CHECK (Year <= 2026),
-    -- Avg_Monthly_Net_Salary_USD: After taxes
+
     Avg_Monthly_Net_Salary_USD DECIMAL(10,2),
-    --Median_Household_Income_USD DECIMAL(10,2),
-    -- Poverty_Rate_Pct: Percentage of population living below regional/national poverty threshold
-    --Poverty_Rate_Pct DECIMAL(4,2),
-    FOREIGN KEY (CityID) REFERENCES city(ID) ON DELETE CASCADE,
+
+    -- Median_Household_Income_USD DECIMAL(10,2),
+    -- Poverty_Rate_Pct DECIMAL(5,2),
+
+    FOREIGN KEY (CityID) REFERENCES City(ID)
+        ON DELETE CASCADE,
+
     UNIQUE(CityID, Year)
 );
