@@ -22,8 +22,8 @@ CREATE TABLE EconomicIndicators (
     CountryCode CHAR(3) NOT NULL,
 	Year INT NOT NULL CHECK (Year <= 2026),
     GDP_Per_Capita_USD DECIMAL(10, 2),
-    Unemployment_Rate_Pct DECIMAL(4,2),
-    Inflation_Rate_Pct DECIMAL(4,2),
+    Unemployment_Rate_Pct DECIMAL(5,2),
+    Inflation_Rate_Pct DECIMAL(8,2),
     FOREIGN KEY (CountryCode) REFERENCES Country(Code),
     UNIQUE(CountryCode, Year)
 );
@@ -34,7 +34,7 @@ CREATE TABLE CostOfLiving (
     CityID INT NOT NULL,
     Year INT NOT NULL CHECK (Year <= 2026),
     Avg_Monthly_Rent_USD DECIMAL(10,2),
-    -- Meal_Inexpensive_Restaurant_USD: Average cost of an inexpensive meal at a restaurant in USD
+    -- Monthly grocery expenses using the Western food basket
     Avg_Grocery_Cost_USD DECIMAL(6,2),
     Monthly_Transit_Pass_USD DECIMAL(6,2),
     FOREIGN KEY (CityID) REFERENCES City(ID) ON DELETE CASCADE,
@@ -57,3 +57,13 @@ CREATE TABLE IncomeData (
 
     UNIQUE(CityID, Year)
 );
+
+ALTER TABLE City
+ADD CONSTRAINT fk_city_country
+FOREIGN KEY (CountryCode)
+REFERENCES Country(Code);
+
+ALTER TABLE CountryLanguage
+ADD CONSTRAINT fk_language_country
+FOREIGN KEY (CountryCode)
+REFERENCES Country(Code);
