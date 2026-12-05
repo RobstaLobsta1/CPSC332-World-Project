@@ -9,7 +9,7 @@ START TRANSACTION;
 INSERT INTO EconomicIndicators (`CountryCode`, `Year`, `GDP_Per_Capita_USD`, `Unemployment_Rate_Pct`, `Inflation_Rate_Pct`) VALUES
     (CHN, 2025, 13862, 5.2, 0.7),
     (KOR, 2026, 43512, 2.5, 2.7),
-    (JPN, 2026, 35,400, 2.4, 2.3),
+    (JPN, 2026, 35400, 2.4, 2.3),
     (SGP, 2026, 109120, 2, 1.9),
     (IND, 2026, 2750, 4.9, 6.09);
 
