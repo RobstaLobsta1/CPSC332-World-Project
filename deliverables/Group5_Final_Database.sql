@@ -1,24 +1,7 @@
 -- CPSC 332 | Group 5 | Final database and investigation
 -- Does a Wealthy Economy Mean an Affordable Life?
 -- Cynthia Martinez, Robby Loeffler, Rocky Jou, Alex Hwang, Sean Islamov
--- December 12, 2026
---
--- Self-contained SQL script for MySQL 8.0 or 8.4.
--- IMPORTANT: run on a fresh MySQL instance without an existing world schema.
--- The original creation scripts include DROP TABLE statements. Back up any existing
--- world database before running; do not execute over a populated project database.
--- Execute the entire file in order; no external SOURCE files are required.
--- Sections: original World schema/data, three added tables and constraints,
--- historical US state data, four regional data sets, and 20 analytical queries.
--- Historical state data are 2022; city affordability analysis is 2026.
--- China and South American national indicators are 2025.
--- Asia reconstruction assumptions: intended city order used to reconcile Chinese,
--- Korean and Indian city IDs; Osaka grocery .288 interpreted as 288;
--- Chennai rent 325, groceries NULL, transit 10.8. Original city sources not verified.
--- Data checks: 20 economic rows; 97 income and 97 cost rows including 2022.
--- Report's 2026 complete budgets: 77; measured shortfalls: 33.
--- Source scripts combined without changing query logic; comment syntax normalized.
---
+
 SET NAMES utf8mb4;
 
 -- ============================================================================
