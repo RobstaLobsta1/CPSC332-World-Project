@@ -1,14 +1,3 @@
--- Asia Countries: 2025 national China data; other national and all city rows 2026.
--- Run once after world base and schema.sql. Missing observations are SQL NULL.
--- City IDs checked against database/world-mysql-creation-file-1.sql.
--- Reconstruction assumptions (confirm against original city source):
--- Chinese and Korean records follow the intended city order in the project sample.
--- India: pair salary and expense rows by original row order (Delhi, Mumbai,
--- Kolkata, Bangalore, Chennai); Chennai's incomplete row is interpreted as
--- rent 325, grocery NULL, transit 10.8. Excluded from complete budgets.
--- Osaka grocery .288 interpreted as 288 (reported decimal typo).
--- These mappings reproduce the report's aggregate checks; original city-level
--- source values have not been independently verified.
 USE world;
 
 START TRANSACTION;
