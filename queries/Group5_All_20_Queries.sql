@@ -607,8 +607,8 @@ SELECT
     Avg_Remaining_Income,
     RANK() OVER (ORDER BY GDP_Per_Capita_USD DESC) AS GDP_Rank,
     RANK() OVER (ORDER BY Avg_Remaining_Income DESC) AS Affordability_Rank,
-    RANK() OVER (ORDER BY Avg_Remaining_Income DESC)
-        - RANK() OVER (ORDER BY GDP_Per_Capita_USD DESC) AS Rank_Gap
+    CAST(RANK() OVER (ORDER BY Avg_Remaining_Income DESC) AS SIGNED)
+        - CAST(RANK() OVER (ORDER BY GDP_Per_Capita_USD DESC) AS SIGNED) AS Rank_Gap
 FROM (
     SELECT
         co.Name AS Country,
